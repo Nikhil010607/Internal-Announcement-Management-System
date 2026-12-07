@@ -5,6 +5,7 @@ import "./EmployeeDashboard.css";
 
 function EmployeeDashboard() {
   const [announcements, setAnnouncements] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -35,7 +36,12 @@ function EmployeeDashboard() {
     fetchAnnouncements();
   }, []);
 
-  const handleLogout = () => {
+  const filteredAnnouncements = announcements.filter((announcement) =>
+  announcement.title
+    .toLowerCase()
+    .includes(searchTerm.toLowerCase())
+);
+const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     window.location.href = "/";
@@ -60,6 +66,14 @@ function EmployeeDashboard() {
         <p className="dashboard-description">
           Stay updated with the latest organizational announcements.
         </p>
+        <div className="employee-search">
+         <input
+           type="text"
+           placeholder="Search announcements by title..."
+           value={searchTerm}
+           onChange={(e) => setSearchTerm(e.target.value)}
+         />
+        </div>
 
         {loading && <p>Loading announcements...</p>}
 
@@ -73,7 +87,7 @@ function EmployeeDashboard() {
         )}
 
         <div className="announcement-grid">
-          {announcements.map((announcement) => (
+          {filteredAnnouncements.map((announcement) => (
             <div className="announcement-card" key={announcement._id}>
               <h3>{announcement.title}</h3>
 
