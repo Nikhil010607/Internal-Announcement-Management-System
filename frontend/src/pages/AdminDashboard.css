@@ -70,3 +70,67 @@
   border-left: 5px solid #315a9b;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
+
+/* Create Announcement Section */
+
+.create-announcement {
+  background: #ffffff;
+  padding: 30px;
+  margin: 30px 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  max-width: 750px;
+}
+
+.create-announcement h2 {
+  color: #172b50;
+  margin-bottom: 25px;
+}
+
+.create-announcement form {
+  display: flex;
+  flex-direction: column;
+}
+
+.create-announcement label {
+  color: #333333;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.create-announcement input,
+.create-announcement textarea {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.create-announcement input:focus,
+.create-announcement textarea:focus {
+  outline: none;
+  border-color: #315a9b;
+}
+
+.create-announcement textarea {
+  resize: vertical;
+}
+
+.create-announcement button {
+  padding: 14px;
+  background: #243b67;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.create-announcement button:hover {
+  background: #172b50;
+}
