@@ -1,0 +1,72 @@
+
+.admin-dashboard {
+  min-height: 100vh;
+  background: #f4f6fb;
+}
+
+.admin-header {
+  background: #172b50;
+  color: white;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-header h2 {
+  margin-bottom: 5px;
+}
+
+.admin-header p {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.admin-profile button {
+  padding: 10px 18px;
+  background: white;
+  color: #172b50;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.admin-content {
+  padding: 45px 6%;
+}
+
+.admin-content h1 {
+  color: #172b50;
+  margin-bottom: 10px;
+}
+
+.admin-content > p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.admin-content h2 {
+  color: #172b50;
+  margin-bottom: 20px;
+}
+
+.admin-content h3 {
+  color: #172b50;
+  margin-bottom: 10px;
+}
+
+.admin-content > div {
+  background: white;
+  padding: 22px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border-left: 5px solid #315a9b;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
