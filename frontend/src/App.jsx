@@ -11,9 +11,17 @@ import Login from "./pages/Login";
 import EmployeeDashboard from "./pages/EmployeeDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 
-function App() {
+function ProtectedRoute({ allowedRole, children }) {
   const user = JSON.parse(localStorage.getItem("user") || "null");
 
+  if (user?.role !== allowedRole) {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+function App() {
   return (
     <BrowserRouter>
       <Routes>
@@ -22,22 +30,22 @@ function App() {
         <Route
           path="/employee-dashboard"
           element={
-            user?.role === "EMPLOYEE"
-              ? <EmployeeDashboard />
-              : <Navigate to="/" />
+            <ProtectedRoute allowedRole="EMPLOYEE">
+              <EmployeeDashboard />
+            </ProtectedRoute>
           }
         />
 
         <Route
           path="/admin-dashboard"
           element={
-            user?.role === "ADMIN"
-              ? <AdminDashboard />
-              : <Navigate to="/" />
+            <ProtectedRoute allowedRole="ADMIN">
+              <AdminDashboard />
+            </ProtectedRoute>
           }
         />
 
-        <Route path="*" element={<Navigate to="/" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
