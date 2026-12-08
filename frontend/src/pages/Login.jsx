@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import {
   Bell,
   Mail,
@@ -77,7 +77,9 @@ function Login() {
             <div className="brand-icon">
               <Bell size={25} />
             </div>
-            <span>INTERNAL<span className="brand-highlight">HUB</span></span>
+            <span>
+              INTERNAL<span className="brand-highlight">HUB</span>
+            </span>
           </div>
 
           <div className="showcase-content">
@@ -143,7 +145,9 @@ function Login() {
               <div className="brand-icon">
                 <Bell size={23} />
               </div>
-              <span>INTERNAL<span className="brand-highlight">HUB</span></span>
+              <span>
+                INTERNAL<span className="brand-highlight">HUB</span>
+              </span>
             </div>
 
             <div className="login-welcome">
@@ -180,6 +184,7 @@ function Login() {
 
                 <div className="input-wrapper">
                   <LockKeyhole size={19} className="input-icon" />
+
                   <input
                     id="login-password"
                     type={showPassword ? "text" : "password"}
@@ -194,7 +199,9 @@ function Login() {
                     type="button"
                     className="password-toggle"
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
                     {showPassword ? (
                       <EyeOff size={19} />
@@ -229,6 +236,28 @@ function Login() {
                 )}
               </button>
             </form>
+
+            {/* REGISTER LINK */}
+            <div
+              style={{
+                textAlign: "center",
+                marginTop: "20px",
+                fontSize: "14px",
+                color: "#64748b",
+              }}
+            >
+              Don't have an account?{" "}
+              <Link
+                to="/register"
+                style={{
+                  color: "#2563eb",
+                  fontWeight: "600",
+                  textDecoration: "none",
+                }}
+              >
+                Create an account
+              </Link>
+            </div>
 
             <div className="login-security">
               <ShieldCheck size={17} />
