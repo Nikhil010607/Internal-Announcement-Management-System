@@ -33,6 +33,7 @@ function EmployeeDashboard() {
   const [viewMode, setViewMode] = useState("grid");
   const [selectedAnnouncement, setSelectedAnnouncement] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
 
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
@@ -92,6 +93,14 @@ function EmployeeDashboard() {
     localStorage.removeItem("user");
     window.location.href = "/";
   };
+  const handleAnnouncementsClick = () => {
+  setSidebarOpen(false);
+
+  document.getElementById("employee-announcements")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start",
+  });
+};
 
   const formatDate = (date) => {
     if (!date) return "Not available";
@@ -147,11 +156,22 @@ function EmployeeDashboard() {
             <span>Overview</span>
           </div>
 
-          <div className="employee-nav-item">
-            <Megaphone size={19} />
-            <span>Announcements</span>
-            <span className="employee-nav-count">{announcements.length}</span>
-          </div>
+          <button
+            type="button"
+            className="employee-nav-item"
+            onClick={handleAnnouncementsClick}
+            style={{
+              width: "100%",
+              border: "none",
+              cursor: "pointer",
+              textAlign: "left",
+              fontFamily: "inherit",
+           }}
+        >
+           <Megaphone size={19} />
+           <span>Announcements</span>
+           <span className="employee-nav-count">{announcements.length}</span>
+        </button>
         </nav>
 
         <div className="employee-sidebar-bottom">
@@ -266,7 +286,10 @@ function EmployeeDashboard() {
             </div>
           </section>
 
-          <section className="employee-announcements-section">
+          <section
+            className="employee-announcements-section"
+            id="employee-announcements"
+          >
             <div className="employee-section-heading">
               <div>
                 <div className="employee-section-eyebrow">
